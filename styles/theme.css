@@ -81,7 +81,7 @@ body {
   flex-direction: column;
   justify-content: space-between;
   pointer-events: none;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .game-ui-top,
@@ -225,7 +225,7 @@ body {
 }
 
 .dream-card .dream-title {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -238,7 +238,7 @@ body {
 .pill {
   border-radius: 999px;
   padding: 2px 8px;
-  font-size: 10px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -254,12 +254,12 @@ body {
 }
 
 .dream-hint {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
 .dream-tag {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--accent-strong);
   text-transform: uppercase;
   letter-spacing: 0.08em;
