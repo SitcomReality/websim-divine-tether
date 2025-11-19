@@ -1,0 +1,32 @@
+html,
+body {
+  width: 100%;
+}
+
+body {
+  background-color: #11110f;
+  overflow: hidden; /* No scrolling */
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background-color: #11110f;
+}
+
+#game-canvas {
+  flex: 1;
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+  touch-action: none; /* custom gestures */
+}
+
+#ui-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* UI elements enable as needed */
+}

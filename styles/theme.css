@@ -1,0 +1,61 @@
+:root {
+  color-scheme: dark;
+
+  --bg-main: #11110f;
+  --bg-surface: #1b1b18;
+  --accent: #f2a93b;
+  --accent-soft: rgba(242, 169, 59, 0.2);
+  --accent-strong: #ffcc66;
+  --danger: #ff5c5c;
+  --text-primary: #f5f3e8;
+  --text-muted: #a4a096;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+}
+
+body {
+  color: var(--text-primary);
+}
+
+/* Example HUD container (hidden by default, can be customized later) */
+.hud-root {
+  position: absolute;
+  inset: 0;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.hud-top,
+.hud-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hud-chip {
+  min-width: 48px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.hud-chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.hud-chip-muted {
+  color: var(--text-muted);
+}
