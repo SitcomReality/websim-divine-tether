@@ -10,5 +10,26 @@ export class Config {
 
     // Tuning placeholders
     this.playerSpeed = 140; // units per second
+
+    // Run / gameplay tuning
+    this.nightsPerRun = 6;
+
+    this.powerPerForm = {
+      baseToDemideity: 24,
+      demideityToCelestial: 48,
+    };
+
+    this.suspicionThresholds = {
+      low: 10,
+      medium: 20,
+      high: 30,
+    };
+
+    this.suspicionMax = 40;
+
+    this.dreamsPerNight = 4;
+    this.maxDreamSelections = 3;
+
+    this.suspicionDecayPerNight = 3;
   }
 }

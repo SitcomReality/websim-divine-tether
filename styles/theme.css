@@ -59,3 +59,340 @@ body {
 .hud-chip-muted {
   color: var(--text-muted);
 }
+
+/* Game UI overlay */
+
+.game-ui {
+  position: absolute;
+  inset: 0;
+  padding: 10px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  font-size: 12px;
+}
+
+.game-ui-top,
+.game-ui-middle,
+.game-ui-bottom {
+  pointer-events: none;
+}
+
+.game-ui-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.game-ui-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.meter {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.meter-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  z-index: 1;
+}
+
+.meter-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: var(--accent-soft);
+  transition: transform 0.18s ease-out, background 0.18s ease-out;
+}
+
+.meter-power .meter-fill {
+  background: linear-gradient(90deg, #f2a93b, #ffcc66);
+}
+
+.meter-suspicion .meter-fill {
+  background: var(--accent-strong);
+}
+
+.game-ui-summary {
+  flex-shrink: 0;
+  min-width: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.summary-line {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.summary-form {
+  font-size: 11px;
+  color: var(--accent-strong);
+}
+
+.game-ui-middle {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+}
+
+.game-text {
+  pointer-events: auto;
+  background: radial-gradient(circle at top, #25241f, #171613);
+  border-radius: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.game-text-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-strong);
+  margin-bottom: 2px;
+}
+
+.game-text-body {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.game-ui-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dreams-area {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.dream-card {
+  flex: 1 1 calc(50% - 4px);
+  min-width: 0;
+  max-width: calc(50% - 4px);
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(10, 10, 9, 0.9);
+  padding: 6px 7px;
+  text-align: left;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background 0.12s ease-out, border-color 0.12s ease-out,
+    transform 0.08s ease-out, box-shadow 0.12s ease-out;
+}
+
+.dream-card .dream-title {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dream-row {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pill-power {
+  background: rgba(242, 169, 59, 0.12);
+  color: var(--accent-strong);
+}
+
+.pill-suspicion {
+  background: rgba(255, 92, 92, 0.12);
+  color: var(--danger);
+}
+
+.dream-hint {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.dream-tag {
+  font-size: 9px;
+  color: var(--accent-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.dream-card.selected {
+  background: rgba(242, 169, 59, 0.14);
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 1px rgba(242, 169, 59, 0.4);
+  transform: translateY(-1px);
+}
+
+.dream-card.disabled {
+  opacity: 0.5;
+}
+
+.abilities-row {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+}
+
+.ability-chip {
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.65);
+  color: var(--text-muted);
+  padding: 3px 6px;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 9px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ability-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+
+.ability-desc {
+  font-size: 9px;
+}
+
+.ability-disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.ability-active {
+  border-color: var(--accent-strong);
+  background: rgba(242, 169, 59, 0.16);
+}
+
+.bottom-bar {
+  pointer-events: auto;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.primary-button {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 11px;
+  border: 1px solid var(--accent-strong);
+  background: radial-gradient(circle at top, #f2a93b, #c77f2a);
+  color: #11110f;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+.primary-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  box-shadow: none;
+}
+
+.clash-choices {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.choice-button {
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.85);
+  padding: 6px 8px;
+  text-align: left;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.choice-label {
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+
+.choice-desc {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.ending-stats {
+  font-size: 10px;
+  color: var(--text-muted);
+  padding-top: 4px;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 4px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 8px;
+}
+
+.form-flash {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(242, 169, 59, 0.2);
+  border: 1px solid var(--accent-strong);
+  color: var(--accent-strong);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.28s ease-out, transform 0.28s ease-out;
+}
+
+.form-flash.fade-out {
+  opacity: 0;
+  transform: translate(-50%, -6px);
+}
