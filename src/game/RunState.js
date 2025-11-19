@@ -20,6 +20,12 @@ export class RunState {
     this.safetyBias = 0; // positive = tends toward safety, negative = risk
     this.clashHistory = [];
     this.latentSuspicion = 0;
+
+    // Single-slot relic inventory and passive modifiers
+    this.activeRelic = null; // { key, name, description } | null
+    this.suspicionMaxBonus = 0;
+    this.redirectPowerBonus = 0;
+    this.prayerInterceptLevel = 0;
   }
 
   isRunOver() {
@@ -63,6 +69,11 @@ export class RunState {
       p += mod.powerDelta;
       s += mod.suspicionDelta;
 
+      // Apply prayer interception bonus: some redirected prayers turn into power
+      if (dream.tag === "redirect" && this.prayerInterceptLevel > 0) {
+        p += this.prayerInterceptLevel;
+      }
+
       totalPower += p;
       totalSuspicion += s;
 
@@ -75,6 +86,11 @@ export class RunState {
         const swing = Math.random() < 0.5 ? -2 : 2;
         totalPower += swing;
       }
+
+      // Picking up a relic: single-slot inventory, replacing any existing relic
+      if (dream.relicKey) {
+        this._applyRelic(dream);
+      }
     }
 
     totalPower = Math.max(0, totalPower);
@@ -84,7 +100,7 @@ export class RunState {
 
     this.power += totalPower;
     this.suspicion = Math.min(
-      this.config.suspicionMax,
+      this.getSuspicionMax(),
       this.suspicion + totalSuspicion
     );
 
@@ -93,6 +109,41 @@ export class RunState {
     } else if (totalSuspicion >= this.config.suspicionThresholds.medium) {
       this.safetyBias -= 1;
     }
+  }
+
+  _applyRelic(dream) {
+    // Reset previous relic effects
+    this.suspicionMaxBonus = 0;
+    this.redirectPowerBonus = 0;
+    this.prayerInterceptLevel = 0;
+
+    this.activeRelic = {
+      key: dream.relicKey,
+      name: dream.relicName,
+      description: dream.relicDescription,
+    };
+
+    // Attach simple, readable effects per relic key
+    switch (dream.relicKey) {
+      case "chalice":
+        // The Chalice grants a little more room before panic
+        this.suspicionMaxBonus = 8;
+        break;
+      case "redirect_amulet":
+        // The amulet strengthens intercepted prayers (redirect dreams)
+        this.redirectPowerBonus = 1;
+        break;
+      case "prayer_lens":
+        // The lens helps siphon a trickle of power from redirected prayers
+        this.prayerInterceptLevel = 1;
+        break;
+      default:
+        break;
+    }
+  }
+
+  getSuspicionMax() {
+    return this.config.suspicionMax + (this.suspicionMaxBonus || 0);
   }
 
   enterClash(clash) {

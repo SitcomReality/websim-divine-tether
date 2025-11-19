@@ -56,6 +56,40 @@ export class DreamGenerator {
         label: "Candle Ember",
         hint: "Small warmth, barely noticed by the heavens.",
       },
+      // Relic-type dreams: no immediate power, but grant a persistent effect
+      {
+        key: "chalice_relic",
+        basePower: 0,
+        baseVolatility: 3,
+        tag: "relic",
+        label: "Overflowing Chalice",
+        hint: "A vessel for stolen prayers, widening the space before the gods strike.",
+        relicKey: "chalice",
+        relicName: "Overflowing Chalice",
+        relicDescription: "+Max suspicion; more room before a clash.",
+      },
+      {
+        key: "redirect_amulet_relic",
+        basePower: 0,
+        baseVolatility: 2,
+        tag: "relic",
+        label: "Intercepting Amulet",
+        hint: "Threads twist toward you; redirected prayers burn brighter.",
+        relicKey: "redirect_amulet",
+        relicName: "Intercepting Amulet",
+        relicDescription: "+Power from redirect dreams (prayers meant for another).",
+      },
+      {
+        key: "prayer_lens_relic",
+        basePower: 0,
+        baseVolatility: 2,
+        tag: "relic",
+        label: "Prayer-Lens Shard",
+        hint: "A broken focus that catches stray hymns along the tether.",
+        relicKey: "prayer_lens",
+        relicName: "Prayer Lens",
+        relicDescription: "Siphons a trickle of extra power from redirected prayers.",
+      },
     ];
   }
 
@@ -83,6 +117,9 @@ export class DreamGenerator {
         power: Math.max(0, power),
         volatility: Math.max(0, volatility),
         tag: t.tag,
+        relicKey: t.relicKey || null,
+        relicName: t.relicName || null,
+        relicDescription: t.relicDescription || null,
       });
     }
     return out;

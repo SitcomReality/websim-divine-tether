@@ -31,6 +31,11 @@ export class AbilitySystem {
       powerDelta -= this.redirectPenalty;
     }
 
+    // Relic: redirect amulet strengthens prayers meant for another
+    if (dream.tag === "redirect" && this.runState.redirectPowerBonus > 0) {
+      powerDelta += this.runState.redirectPowerBonus;
+    }
+
     return { powerDelta, suspicionDelta };
   }
 

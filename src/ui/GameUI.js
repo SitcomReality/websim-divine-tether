@@ -27,6 +27,7 @@ export class GameUI {
     this._textBody = null;
     this._clashChoices = null;
     this._restartButton = null;
+    this._buffsLabel = null;
 
     this._selectedDreamIds = new Set();
 
@@ -76,10 +77,14 @@ export class GameUI {
     nightLabel.className = "summary-line";
     const formLabel = document.createElement("div");
     formLabel.className = "summary-line summary-form";
+    const buffsLabel = document.createElement("div");
+    buffsLabel.className = "summary-line summary-buffs";
     summary.appendChild(nightLabel);
     summary.appendChild(formLabel);
+    summary.appendChild(buffsLabel);
     this._nightLabel = nightLabel;
     this._formLabel = formLabel;
+    this._buffsLabel = buffsLabel;
 
     top.appendChild(meters);
     top.appendChild(summary);
@@ -172,6 +177,7 @@ export class GameUI {
     this._renderAbilities(abilities);
     this._updateMeters(runState);
     this._updateSummary(runState);
+    this._updateBuffs(runState);
 
     if (!suppressText) {
       this._textTitle.textContent = `Night ${runState.nightIndex}`;
@@ -218,6 +224,7 @@ export class GameUI {
 
     this._updateMeters(runState);
     this._updateSummary(runState);
+    this._updateBuffs(runState);
 
     this._textTitle.textContent = clash.title;
     this._textBody.textContent = clash.text;
@@ -244,6 +251,7 @@ export class GameUI {
 
     this._updateMeters(runState);
     this._updateSummary(runState);
+    this._updateBuffs(runState);
 
     this._textTitle.textContent = ending.title;
     this._textBody.textContent = ending.text;
@@ -293,16 +301,27 @@ export class GameUI {
           ? "Redirect"
           : dream.tag === "chaotic"
           ? "Chaotic"
+          : dream.tag === "relic"
+          ? "Relic"
           : null;
+
+      const powerText =
+        dream.power > 0 ? `+${dream.power} power` : "No immediate power";
+
+      const relicHint =
+        dream.tag === "relic" && dream.relicDescription
+          ? `<div class="dream-relic-hint">${dream.relicDescription}</div>`
+          : "";
 
       card.innerHTML = `
         <div class="dream-title">${dream.label}</div>
         <div class="dream-row">
-          <span class="pill pill-power">+${dream.power} power</span>
+          <span class="pill pill-power">${powerText}</span>
           <span class="pill pill-suspicion">+${dream.volatility} suspicion</span>
         </div>
         <div class="dream-hint">${dream.hint}</div>
         ${tagLabel ? `<div class="dream-tag">${tagLabel}</div>` : ""}
+        ${relicHint}
       `;
 
       card.addEventListener("click", () => {
@@ -349,7 +368,7 @@ export class GameUI {
     const s = runState.suspicion || 0;
 
     const pMax = this.config.powerPerForm.demideityToCelestial * 1.4;
-    const sMax = this.config.suspicionMax;
+    const sMax = runState.getSuspicionMax();
 
     const pFrac = Math.max(0, Math.min(1, p / pMax));
     const sFrac = Math.max(0, Math.min(1, s / sMax));
@@ -373,5 +392,30 @@ export class GameUI {
     if (runState.form === "demideity") formLabel = "Quiet demideity";
     if (runState.form === "celestial") formLabel = "Scarred celestial";
     this._formLabel.textContent = formLabel;
+  }
+
+  _updateBuffs(runState) {
+    if (!this._buffsLabel) return;
+
+    const parts = [];
+
+    if (runState.activeRelic) {
+      parts.push(runState.activeRelic.name);
+    }
+
+    if (runState.suspicionMaxBonus > 0) {
+      parts.push(`+${runState.suspicionMaxBonus} max suspicion`);
+    }
+
+    if (runState.redirectPowerBonus > 0) {
+      parts.push(`+${runState.redirectPowerBonus} redirect power`);
+    }
+
+    if (runState.prayerInterceptLevel > 0) {
+      parts.push("Intercepting prayers");
+    }
+
+    this._buffsLabel.textContent =
+      parts.length > 0 ? parts.join(" • ") : "";
   }
 }
