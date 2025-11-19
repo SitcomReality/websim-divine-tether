@@ -16,42 +16,53 @@ body {
   color: var(--text-primary);
 }
 
-/* Example HUD container (hidden by default, can be customized later) */
+/* Example HUD container (desktop-focused, bottom-right) */
 .hud-root {
   position: absolute;
   inset: 0;
-  padding: 10px 12px;
+  padding: 16px 20px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
+  align-items: flex-end;
   pointer-events: none;
 }
 
 .hud-top,
 .hud-bottom {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
+  gap: 8px;
+}
+
+/* Place both chips together at the bottom-right; no top overlay */
+.hud-top {
+  margin-bottom: 8px;
+}
+
+.hud-bottom {
+  display: none;
 }
 
 .hud-chip {
-  min-width: 48px;
-  padding: 6px 10px;
+  min-width: 120px;
+  padding: 8px 12px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.6);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
   font-size: 12px;
   letter-spacing: 0.02em;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   pointer-events: auto;
 }
 
 .hud-chip-dot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 999px;
   background: var(--accent);
 }
@@ -65,12 +76,12 @@ body {
 .game-ui {
   position: absolute;
   inset: 0;
-  padding: 10px 10px 12px;
+  padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   pointer-events: none;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .game-ui-top,
@@ -82,19 +93,19 @@ body {
 .game-ui-top {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
+  gap: 16px;
 }
 
 .game-ui-meters {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
   flex: 1;
 }
 
 .meter {
   position: relative;
-  height: 10px;
+  height: 14px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.7);
   overflow: hidden;
@@ -106,8 +117,8 @@ body {
   inset: 0;
   display: flex;
   align-items: center;
-  padding: 0 8px;
-  font-size: 9px;
+  padding: 0 10px;
+  font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -133,99 +144,101 @@ body {
 
 .game-ui-summary {
   flex-shrink: 0;
-  min-width: 110px;
+  min-width: 150px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 2px;
+  gap: 4px;
 }
 
 .summary-line {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
 .summary-form {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--accent-strong);
 }
 
 .game-ui-middle {
   flex: 1;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
 }
 
 .game-text {
   pointer-events: auto;
+  max-width: 520px;
+  margin: 0 auto;
   background: radial-gradient(circle at top, #25241f, #171613);
-  border-radius: 14px;
-  padding: 8px 10px;
+  border-radius: 16px;
+  padding: 12px 14px;
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
 }
 
 .game-text-title {
-  font-size: 12px;
+  font-size: 13px;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   color: var(--accent-strong);
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
 .game-text-body {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-muted);
-  line-height: 1.35;
+  line-height: 1.5;
 }
 
 .game-ui-bottom {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
 }
 
 .dreams-area {
   pointer-events: auto;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 10px;
   justify-content: center;
 }
 
 .dream-card {
-  flex: 1 1 calc(50% - 4px);
+  flex: 1 1 calc(50% - 8px);
   min-width: 0;
-  max-width: calc(50% - 4px);
-  border-radius: 12px;
+  max-width: calc(50% - 8px);
+  border-radius: 14px;
   border: 1px solid var(--border-subtle);
   background: rgba(10, 10, 9, 0.9);
-  padding: 6px 7px;
+  padding: 8px 10px;
   text-align: left;
   color: var(--text-primary);
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   transition: background 0.12s ease-out, border-color 0.12s ease-out,
     transform 0.08s ease-out, box-shadow 0.12s ease-out;
 }
 
 .dream-card .dream-title {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .dream-row {
   display: flex;
-  gap: 4px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .pill {
   border-radius: 999px;
-  padding: 1px 6px;
-  font-size: 9px;
+  padding: 2px 8px;
+  font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -241,12 +254,12 @@ body {
 }
 
 .dream-hint {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--text-muted);
 }
 
 .dream-tag {
-  font-size: 9px;
+  font-size: 10px;
   color: var(--accent-strong);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -267,33 +280,34 @@ body {
   pointer-events: auto;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 6px;
   justify-content: center;
 }
 
 .ability-chip {
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(0, 0, 0, 0.7);
   color: var(--text-muted);
-  padding: 3px 6px;
+  padding: 5px 10px;
   display: inline-flex;
   flex-direction: column;
-  gap: 1px;
-  font-size: 9px;
+  gap: 2px;
+  font-size: 11px;
   text-align: left;
   cursor: pointer;
+  min-width: 160px;
 }
 
 .ability-label {
-  font-size: 9px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-primary);
 }
 
 .ability-desc {
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .ability-disabled {
@@ -310,23 +324,23 @@ body {
   pointer-events: auto;
   display: flex;
   justify-content: center;
-  gap: 6px;
+  gap: 10px;
 }
 
 .primary-button {
   border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 11px;
+  padding: 8px 20px;
+  font-size: 12px;
   border: 1px solid var(--accent-strong);
   background: radial-gradient(circle at top, #f2a93b, #c77f2a);
   color: #11110f;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
 }
 
 .primary-button:disabled {
@@ -339,39 +353,39 @@ body {
   pointer-events: auto;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .choice-button {
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--border-subtle);
-  background: rgba(0, 0, 0, 0.85);
-  padding: 6px 8px;
+  background: rgba(0, 0, 0, 0.9);
+  padding: 8px 10px;
   text-align: left;
   color: var(--text-primary);
   cursor: pointer;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .choice-label {
-  font-size: 11px;
+  font-size: 13px;
   margin-bottom: 2px;
 }
 
 .choice-desc {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
 .ending-stats {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text-muted);
-  padding-top: 4px;
+  padding-top: 6px;
   border-top: 1px solid var(--border-subtle);
-  margin-top: 4px;
+  margin-top: 6px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2px 8px;
+  gap: 4px 10px;
 }
 
 .form-flash {
@@ -379,14 +393,14 @@ body {
   left: 50%;
   top: 14%;
   transform: translateX(-50%);
-  padding: 4px 10px;
+  padding: 6px 14px;
   border-radius: 999px;
   background: rgba(242, 169, 59, 0.2);
   border: 1px solid var(--accent-strong);
   color: var(--accent-strong);
-  font-size: 10px;
+  font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   pointer-events: none;
   opacity: 1;
   transition: opacity 0.28s ease-out, transform 0.28s ease-out;
